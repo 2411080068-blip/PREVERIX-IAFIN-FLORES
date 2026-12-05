@@ -284,3 +284,21 @@ Reglas: sin parámetros de escritura en ninguna herramienta; consultas preparada
 | Extracción | Revisar propuestas vinculadas al texto | R-10, R-11 |
 | Auditoría | Comparar nueve celdas y vacíos | R-12, R-13 |
 | Plan R01 | Revisar pasos y exportar PDF | R-14, R-15 |
+
+## Configuración inicial del expediente según el D0
+
+Profundidad estándar, modo desde cero y reporte PDF. Las nueve celdas aplican. Se conservan las siguientes prioridades iniciales y consultas previstas (D0, sección F).
+
+| Familia | Gerencia | Jefatura o superintendencia | Profesional |
+|---|---|---|---|
+| Compras de bienes | media | media | alta |
+| Materiales y almacenes | baja | alta | media |
+| Usuario técnico | baja | alta | media |
+
+| Celda prioritaria | Consulta ES | Consulta EN |
+|---|---|---|
+| Compras, profesional | "Las Bambas" comprador adquisición de bienes | "Las Bambas" buyer goods procurement |
+| Materiales, jefatura | "Las Bambas" superintendente materiales almacenes | "Las Bambas" superintendent materials warehouse |
+| Usuario técnico, jefatura | "Las Bambas" jefe mantenimiento planta | "Las Bambas" superintendent plant maintenance |
+
+Al empatar prioridades se atiende primero la celda que aclare el canal de ingreso. Los títulos oficiales contradictorios se muestran juntos con sus respectivas fuentes y la marca de conflicto. Solo se unifican cargos si una fuente acredita equivalencia. Una nueva exportación conserva el PDF fechado anterior.

@@ -79,6 +79,8 @@ Como proveedor quiero conocer la antigüedad del dato para decidir mi siguiente 
 | Negativa | fecha_consulta=NULL | Rechaza `fecha_consulta_obligatoria` |
 | Borde | fecha_dato posterior a fecha_consulta | Acepta con advertencia de inconsistencia |
 
+Cuando un dato del 15/03/2023 se consulte el 04/12/2026, el sistema debe conservar ambas fechas identificadas y mantener la vigencia pendiente si falta evidencia adicional.
+
 ## R-07 · Base de evidencias · Datos simulados
 Como proveedor quiero usar datos simulados para decidir mi siguiente paso con evidencia.
 
