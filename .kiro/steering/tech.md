@@ -1,0 +1,2 @@
+# Tecnología obligatoria
+PHP sobre XAMPP sirve HTML, CSS y JavaScript sin frameworks y valida escrituras en MySQL. La API de Gemini devuelve JSON estructurado. El servidor MCP en Python consulta MySQL con permisos SELECT. n8n orquesta auditoría y estrategia. GitHub versiona documentos y diagramas Mermaid. Las claves permanecen en .env local fuera de Git.
