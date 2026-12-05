@@ -1,6 +1,8 @@
 # Diseño del PMV · preverix-pmv
 
-## Contexto C4
+## Overview
+
+### Contexto C4
 ```mermaid
 C4Context
 Person(p,"Proveedor","Investiga su primer ingreso")
@@ -12,7 +14,9 @@ Rel(p,s,"Registra evidencia y consulta el plan")
 Rel(s,g,"Solicita propuestas JSON")
 ```
 
-## Contenedores C4
+## Architecture
+
+### Contenedores C4
 ```mermaid
 C4Container
 Person(p,"Proveedor")
@@ -35,7 +39,9 @@ Rel(n,w,"Devuelve resultado para revisión")
 
 El contenedor Web PHP es el único escritor de MySQL. El servidor MCP en Python abre una cuenta de base de datos con permisos únicamente de SELECT: no puede ejecutar INSERT, UPDATE, DELETE ni DDL, y la auditoría de n8n pasa por la Web o por MCP de solo lectura.
 
-## Modelo relacional
+## Data Models
+
+### Modelo relacional
 ```mermaid
 erDiagram
 organizacion {
@@ -139,6 +145,8 @@ celda o|--o{ afirmacion : clasifica
 expediente ||--o{ accion : planifica
 ```
 
+## Correctness Properties
+
 ### Restricciones de integridad
 - INV-1. `afirmacion.fuente_id` es FK obligatoria; PHP registra motivo de rechazo en log de escrituras fallidas.
 - INV-2. `cargo.titulo_original` es literal inmutable; idioma y traducción se almacenan aparte.
@@ -174,7 +182,9 @@ Los catálogos se materializan como tablas de referencia con `id` y `valor`, car
 
 Reglas de catálogo: dos copias con el mismo `origen_id` cuentan una vez. La validación del usuario se conserva separada de evidencia pública. Expediente conserva las decisiones del D0; solo PHP actualiza el hito con `fuente_rfq_id` oficial verificada. Celda única por expediente, familia y nivel. Registrar consulta sin hallazgos mantiene el vacío visible.
 
-## Contratos de IA
+## Components and Interfaces
+
+### Contratos de IA
 
 Todos los contratos se validan con JSON Schema antes de pasar a la base. Reglas comunes: `fuente_id` debe existir; `literal` debe estar contenido carácter a carácter en el texto fuente; campos desconocidos se rechazan con `schema_invalido`; instrucciones embebidas en texto fuente se tratan como datos (INV-7).
 
@@ -201,7 +211,11 @@ Salida
   ]
 }
 ```
+## Error Handling
+
 Errores posibles: `schema_invalido`, `fuente_inexistente`, `literal_no_contenido` (la propuesta se descarta, no bloquea la ejecución).
+
+## Contratos de auditoría y estrategia
 
 ### Auditor
 Entrada
@@ -302,3 +316,5 @@ Profundidad estándar, modo desde cero y reporte PDF. Las nueve celdas aplican. 
 | Usuario técnico, jefatura | "Las Bambas" jefe mantenimiento planta | "Las Bambas" superintendent plant maintenance |
 
 Al empatar prioridades se atiende primero la celda que aclare el canal de ingreso. Los títulos oficiales contradictorios se muestran juntos con sus respectivas fuentes y la marca de conflicto. Solo se unifican cargos si una fuente acredita equivalencia. Una nueva exportación conserva el PDF fechado anterior.
+
+## Testing Strategy
