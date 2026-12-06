@@ -1,0 +1,35 @@
+:root{--ink:#172e38;--muted:#516670;--sea:#135c61;--line:#cbd8da;--paper:#fff;--shadow:0 5px 18px #1b3a4310}
+*{box-sizing:border-box}
+body{margin:0;background:#f0f4f5;color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+header{background:#122f39;color:#f9ffff;padding:16px max(5vw,24px);display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:3px solid #bc8258}
+header strong{font-size:1.15rem;letter-spacing:.14em;display:flex;align-items:center;gap:11px}
+header strong:before{content:"";width:25px;height:25px;background:linear-gradient(145deg,transparent 37%,#e3a370 38% 51%,transparent 52% 60%,#81c5bd 61% 74%,transparent 75%);border:1px solid #738e96;border-radius:5px}
+nav{display:flex;gap:5px;flex-wrap:wrap}
+nav a{color:#e2eeef;text-decoration:none;padding:8px 14px;border-radius:6px;font-weight:600;font-size:.93rem}
+nav a:hover,nav a[aria-current]{background:#315461;color:white}
+main{max-width:1200px;margin:32px auto 64px;padding:0 clamp(16px,4vw,52px)}
+h1{font-size:clamp(1.9rem,4vw,3rem);line-height:1.12;letter-spacing:-.045em;margin:0 0 1.25rem}
+h2{letter-spacing:-.025em;font-size:1.4rem}
+a{color:#125e67;text-underline-offset:3px}
+form,.card,article{background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2.2vw,28px);margin:16px 0;box-shadow:var(--shadow)}
+form[method=post]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px;max-width:960px;border-top:4px solid var(--sea)}
+form[method=post] p,form[method=post] button,label:has([name=oferta]),label:has([name=objetivo]),label:has([name=literal]),label:has([name=fuente_id]){grid-column:1/-1}
+form p{margin:0;color:var(--muted)}
+label{font-weight:650;font-size:.9rem;color:#294751;display:block}
+input,select,textarea{width:100%;font:inherit;font-weight:400;color:var(--ink);background:#fafcfc;border:1px solid #9db2b8;border-radius:6px;padding:.68rem;margin-top:5px}
+:focus-visible{outline:3px solid #d0924c;outline-offset:2px}
+button,.btn{background:var(--sea);color:white;border:0;border-radius:6px;padding:10px 17px;font:600 .95rem "Segoe UI",sans-serif;cursor:pointer;text-decoration:none;justify-self:start}
+button:hover,.btn:hover{background:#12454d}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;align-items:end}
+.filters a,.filters button{align-self:end;justify-self:start}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;background:white;font-size:.94rem}
+th,td{text-align:left;vertical-align:top;padding:13px 14px;border-bottom:1px solid #dce5e6}
+th{background:#dfe9eb;color:#334e59;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+tbody tr:hover{background:#f4f9f9}td:first-child a{font-weight:650}
+.estado,.inferencia,.demo,.version{display:inline-block;font-size:.8rem;line-height:1.35;font-weight:650;padding:4px 8px;border-radius:5px}
+.estado{background:#e4f2ef;color:#20594e}.inferencia{background:#fff0c9;color:#754308;border:1px dashed #b57729}.demo{background:#eeeafa;color:#533d85}
+small{color:var(--muted)}article{border-left:4px solid var(--sea);overflow-wrap:anywhere}article.historica{border-left-color:#87979d;background:#fafbfc}.version{background:#e2efef;color:#28585a;margin-left:5px}.historica .version{background:#e7eaec;color:#455661}
+article p{margin:.6rem 0}.error,p[role=status]{padding:12px 16px;border-radius:7px}.error{color:#821c1c;background:#ffe7e5}p[role=status]{background:#dbf1e4;color:#205c3a}
+.fichas{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.fichas a{padding:6px 11px;background:white;border:1px solid var(--line);border-radius:6px;text-decoration:none}.fichas a[aria-current]{background:#d9e9e8;border-color:#78a7a3}
+@media(max-width:700px){header{align-items:flex-start;flex-direction:column;gap:10px}nav a{padding:7px 8px}main{margin-top:22px}form[method=post]{grid-template-columns:1fr}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}th,td{padding:10px}.scroll table{min-width:720px}}.marca{display:block;width:150px;height:42px;object-fit:contain;object-position:left center}

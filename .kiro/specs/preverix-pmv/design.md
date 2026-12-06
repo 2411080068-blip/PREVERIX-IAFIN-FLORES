@@ -54,6 +54,8 @@ organizacion {
 }
 cargo {
  int id PK
+ string codigo UK
+ boolean simulado
  int organizacion_id
  string titulo_original
  string idioma
@@ -78,6 +80,8 @@ vinculo {
 }
 fuente {
  int id PK
+ string codigo UK
+ boolean simulada
  string referencia
  string autor
  string seccion
@@ -88,6 +92,7 @@ fuente {
 }
 afirmacion {
  int id PK
+ string actual UK
  string serie
  int version
  boolean historico
@@ -102,6 +107,7 @@ afirmacion {
 }
 expediente {
  int id PK
+ string pais
  int organizacion_id
  string oferta
  string ruta
@@ -126,6 +132,7 @@ celda {
 }
 accion {
  int id PK
+ string paso
  int expediente_id
  string responsable
  date fecha
@@ -162,14 +169,14 @@ expediente ||--o{ accion : planifica
 La corrección de una afirmación es una transacción de tres pasos que se ejecuta bajo bloqueo de fila:
 
 1. `SELECT version, historico FROM afirmacion WHERE serie = ? AND historico = 0 FOR UPDATE;`
-2. Insertar la nueva versión con `version = version_previa + 1` y `historico = 0`.
-3. `UPDATE afirmacion SET historico = 1 WHERE id = id_previa;` sin alterar valor ni fuente.
+2. Marcar la anterior histórica, manteniendo sus datos.
+3. Insertar la versión siguiente con la misma serie y confirmar la transacción. La clave generada actual es única por serie no archivada.
 
 Si dos correcciones llegan a la vez, la segunda espera el bloqueo; al reintentar, el PHP recalcula `version_previa` desde la fila ya actualizada. El SQL usa la clave única `(serie, version)` como última barrera: una colisión lanza error duplicado que el PHP traduce a `version_conflicto` con los datos de entrada conservados en la respuesta, sin escritura parcial (todo dentro de la misma transacción). Una corrección que apunte a una versión ya histórica se rechaza con `version_historica`. El historial nunca se borra ni se edita.
 
 ### Catálogos
 
-Los catálogos se materializan como tablas de referencia con `id` y `valor`, cargadas por migración y verificadas por prueba de conteo. Estado fuera de catálogo se rechaza en el límite de confianza (PHP y JSON Schema) con `estado_fuera_catalogo`.
+En el Día 3, evidencia y vigencia se materializan como ENUM con comprobación en la tabla afirmacion. Las nueve entidades no requieren tablas auxiliares. Estado fuera de catálogo se rechaza en el límite de confianza (PHP y JSON Schema) con `estado_fuera_catalogo`.
 
 | Catálogo | Valores |
 |---|---|
@@ -318,3 +325,5 @@ Profundidad estándar, modo desde cero y reporte PDF. Las nueve celdas aplican. 
 Al empatar prioridades se atiende primero la celda que aclare el canal de ingreso. Los títulos oficiales contradictorios se muestran juntos con sus respectivas fuentes y la marca de conflicto. Solo se unifican cargos si una fuente acredita equivalencia. Una nueva exportación conserva el PDF fechado anterior.
 
 ## Testing Strategy
+
+Para P1–P4 se emplean PDO y parámetros preparados. El país de la ficha es obligatorio, la fuente de cada afirmación debe ser compatible con el sujeto y la fecha de consulta excluye fechas cero. Véanse las enmiendas en docs/bitacora-dia3.md.

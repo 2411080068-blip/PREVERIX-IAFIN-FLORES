@@ -1,0 +1,5 @@
+Require local
+Options -Indexes
+<FilesMatch "^(config.*|base)\.php$">
+Require all denied
+</FilesMatch>
