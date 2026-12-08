@@ -2,3 +2,6 @@
 .env.*
 *.log
 /app/config.php
+!.env.example
+/.venv/
+__pycache__/

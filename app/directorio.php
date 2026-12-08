@@ -5,7 +5,7 @@ $catalogos=['familia'=>array_column(rows('SELECT DISTINCT familia FROM cargo ORD
 $sql="SELECT s.*, a.atributo,a.valor,a.evidencia,a.vigencia FROM (
  SELECT CONCAT('cargo-',c.id) clave,c.titulo_original nombre,c.codigo,c.simulado demo,c.familia,c.nivel,COALESCE(p.nombre,'Sin titular') relacion,v.persona_id IS NULL libre FROM cargo c LEFT JOIN vinculo v ON v.cargo_id=c.id LEFT JOIN persona p ON p.id=v.persona_id
  UNION ALL SELECT CONCAT('persona-',p.id),p.nombre,p.identificador,p.simulada,c.familia,c.nivel,COALESCE(c.titulo_original,'Sin cargo conocido'),v.cargo_id IS NULL FROM persona p LEFT JOIN vinculo v ON v.persona_id=p.id LEFT JOIN cargo c ON c.id=v.cargo_id
- UNION ALL SELECT CONCAT('organizacion-',id),nombre_comercial,dominio_oficial,0,NULL,NULL,'Organización',0 FROM organizacion
+ UNION ALL SELECT CONCAT('organizacion-',id),nombre_comercial,COALESCE(codigo_demo,dominio_oficial),codigo_demo IS NOT NULL,NULL,NULL,'Organización',0 FROM organizacion
  ) s LEFT JOIN afirmacion a ON a.sujeto=s.clave AND a.historico=0 WHERE 1=1";
 $args=[];
 foreach(['familia'=>'s.familia','nivel'=>'s.nivel','evidencia'=>'a.evidencia','vigencia'=>'a.vigencia'] as $key=>$column){

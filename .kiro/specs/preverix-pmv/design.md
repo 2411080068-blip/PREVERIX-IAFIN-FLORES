@@ -327,3 +327,6 @@ Al empatar prioridades se atiende primero la celda que aclare el canal de ingres
 ## Testing Strategy
 
 Para P1–P4 se emplean PDO y parámetros preparados. El país de la ficha es obligatorio, la fuente de cada afirmación debe ser compatible con el sujeto y la fecha de consulta excluye fechas cero. Véanse las enmiendas en docs/bitacora-dia3.md.
+
+## Día 4 · Enmienda del extractor
+El contrato obligatorio vigente se encuentra en prompts/esquema.json. El modelo propone y PHP asigna estado y vigencia. fuente incorpora tipo y texto; organizacion.codigo_demo identifica el escenario simulado. ingesta y clave_extraccion protegen la idempotencia; descarte conserva propuesta, regla y motivo. MCP expone buscar_cargos y ver_afirmaciones con SELECT. Véase docs/bitacora-dia4.md.

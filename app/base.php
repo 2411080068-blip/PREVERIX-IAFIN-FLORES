@@ -16,7 +16,7 @@ function field($name,$default=''):string {return trim((string)($_POST[$name]??$d
 function headpage($title):void {
     $page = basename($_SERVER['SCRIPT_NAME']);
     $section = $page === 'detalle.php' ? 'directorio.php' : $page;
-    $links = ['index.php'=>'Expediente','directorio.php'=>'Directorio','registro.php'=>'Registrar evidencia'];
+    $links = ['index.php'=>'Expediente','directorio.php'=>'Directorio','registro.php'=>'Registrar evidencia','extraer.php'=>'Extraer afirmaciones'];
     echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'.h($title).' · PREVERIX</title><link rel="stylesheet" href="style.css?v=3"></head><body><header><img class="marca" src="logo-preverix.png" alt="PREVERIX"><nav aria-label="Principal">';
     foreach ($links as $url=>$label) {
         echo '<a href="'.$url.'"'.($section===$url?' aria-current="location"':'').'>'.$label.'</a>';
@@ -24,4 +24,4 @@ function headpage($title):void {
     echo '</nav></header><main><h1>'.h($title).'</h1>';
 }
 function badge($e):string {return '<span class="'.($e===EVIDENCIA[4]?'inferencia':'estado').'">'.h($e).'</span>';}
-function sujetos():array {return rows("SELECT CONCAT('cargo-',id) clave,titulo_original nombre,simulado demo FROM cargo UNION ALL SELECT CONCAT('persona-',id),nombre,simulada FROM persona UNION ALL SELECT CONCAT('organizacion-',id),nombre_comercial,0 FROM organizacion");}
+function sujetos():array {return rows("SELECT CONCAT('cargo-',id) clave,titulo_original nombre,simulado demo FROM cargo UNION ALL SELECT CONCAT('persona-',id),nombre,simulada FROM persona UNION ALL SELECT CONCAT('organizacion-',id),nombre_comercial,codigo_demo IS NOT NULL FROM organizacion");}

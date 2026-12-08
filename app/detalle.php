@@ -9,6 +9,12 @@ if(str_starts_with($key,'cargo-')){
  $c=rows('SELECT * FROM cargo WHERE id=?',[substr($key,6)])[0];
  echo '<section class="card"><b>Título original</b> '.h($c['titulo_original']).' · '.h($c['idioma']).'<br><b>Traducción</b> '.h($c['traduccion']??'Pendiente').'<br>'.h($c['familia']).' · '.h($c['nivel']).'</section>';
 }
+if(str_starts_with($key,'persona-')){
+    $titulos=rows('SELECT c.id,c.titulo_original,c.idioma,c.traduccion FROM vinculo v JOIN cargo c ON c.id=v.cargo_id WHERE v.persona_id=? AND v.fin IS NULL',[substr($key,8)]);
+    foreach($titulos as $titulo){
+        echo '<section class="card"><strong>Título original</strong> <a href="detalle.php?sujeto=cargo-'.h($titulo['id']).'">'.h($titulo['titulo_original']).'</a> · '.h($titulo['idioma']).'<br><strong>Traducción</strong> '.h($titulo['traduccion']??'Pendiente').'</section>';
+    }
+}
 ?><p><a class="btn" href="registro.php?sujeto=<?=h($key)?>">Registrar afirmación</a></p><h2>Afirmaciones e historial</h2>
 <?php foreach($claims as $a):?><article class="<?=$a['historico']?'historica':'actual'?>"><strong><?=h($a['atributo'])?></strong> <span class="version">Versión <?=h($a['version'])?> · <?= $a['historico']?'Histórica':'Actual' ?></span>
 <p><?=h($a['valor'])?></p><?=badge($a['evidencia'])?> · <?=h($a['historico']?'Histórico':$a['vigencia'])?>

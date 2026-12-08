@@ -32,3 +32,13 @@ El estratega propone pasos hasta la primera solicitud oficial de cotización.
 6. Abrir [la ficha local](http://localhost/preverix-d3/). El menú permite crear/editar fichas, filtrar el directorio y registrar evidencia. Pulsar el nombre de un registro abre su historial.
 
 La semilla contiene 26 afirmaciones distintas (27 filas con versiones), diez cargos, ocho personas ficticias y seis fuentes. Las acciones están pendientes. Véase la [bitácora y guía de demostración](docs/bitacora-dia3.md).
+
+## Día 4 · Motor de IA
+
+1. En una instalación nueva, importar database/schema.sql y seed.sql antes de [database/dia4.sql](database/dia4.sql). Sobre una base existente del Día 3, importar solo la migración. Se crean las tres fuentes simuladas del documento sin borrar el historial.
+2. Copiar .env.example a .env en la raíz. Completar GEMINI_API_KEY y elegir un modelo Gemini con salida estructurada habilitado para la cuenta. El servidor PHP necesita acceso HTTPS saliente y certificados de confianza. Se puede indicar GEMINI_CA_FILE en .env.
+3. Abrir **Extraer afirmaciones**. Cargar A, B y C por su código y procesar cada fuente. Para E4 volver a cargar A. El directorio permite inspeccionar la evidencia, los cargos y sus titulares. El prompt inicial conserva las reglas del equipo.
+4. Para E5 seguir [la guía MCP](mcp/README.md). La configuración de VS Code se encuentra en .vscode/mcp.json. Para actualizar el informe después de las ingestas usar `.venv\Scripts\python mcp/informe.py`; revisar y completar cada veredicto antes del commit.
+5. En este equipo, si se reinicia Windows, iniciar Apache desde XAMPP. La instancia aislada del Día 4 se inicia desde PowerShell con `Start-Process C:\xampp\mysql\bin\mysqld.exe -ArgumentList "--defaults-file=$env:LOCALAPPDATA\Preverix-D4\motor\my.ini","--bind-address=127.0.0.1","--port=3315" -WindowStyle Hidden`. La base original del puerto 3306 se conserva por separado.
+
+[Registro del Día 4](docs/bitacora-dia4.md) · [Pruebas del motor](docs/pruebas-dia4.md)
