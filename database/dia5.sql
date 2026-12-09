@@ -1,0 +1,24 @@
+SET NAMES utf8mb4;
+CREATE TABLE IF NOT EXISTS plan_r01 (
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ expediente_id INT NOT NULL,
+ creado TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ huella CHAR(64) NOT NULL,
+ propuesta JSON NOT NULL,
+ UNIQUE (expediente_id,huella),
+ FOREIGN KEY (expediente_id) REFERENCES expediente(id)
+);
+CREATE TABLE IF NOT EXISTS paso_r01 (
+ plan_id INT NOT NULL,
+ numero TINYINT NOT NULL,
+ hito VARCHAR(45) NOT NULL,
+ accion VARCHAR(500) NOT NULL,
+ estado VARCHAR(20) NOT NULL DEFAULT 'Pendiente',
+ PRIMARY KEY(plan_id,numero),
+ FOREIGN KEY(plan_id) REFERENCES plan_r01(id)
+);
+CREATE TABLE IF NOT EXISTS informe_auditoria (
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ creado TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ resumen VARCHAR(1000) NOT NULL
+);

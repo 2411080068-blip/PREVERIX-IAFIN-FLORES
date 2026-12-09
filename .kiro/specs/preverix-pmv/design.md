@@ -330,3 +330,9 @@ Para P1–P4 se emplean PDO y parámetros preparados. El país de la ficha es ob
 
 ## Día 4 · Enmienda del extractor
 El contrato obligatorio vigente se encuentra en prompts/esquema.json. El modelo propone y PHP asigna estado y vigencia. fuente incorpora tipo y texto; organizacion.codigo_demo identifica el escenario simulado. ingesta y clave_extraccion protegen la idempotencia; descarte conserva propuesta, regla y motivo. MCP expone buscar_cargos y ver_afirmaciones con SELECT. Véase docs/bitacora-dia4.md.
+
+## Enmienda del Día 5
+
+La Ruta B genera la propuesta desde el chat de VS Code con cuatro herramientas MCP de consulta: buscar_cargos, ver_afirmaciones, ver_vacios y ver_expediente. El importador valida las citas AF-, el estado de confianza y los seis hitos antes de mostrar la propuesta. Tras una aceptación humana, PHP guarda el plan y sus pasos pendientes en una transacción.
+
+El auditor PHP calcula los cinco estados y el mapa usa la misma salida. MCP ejecuta esa función con su cuenta SELECT. El flujo local de n8n consume GET api/auditoria.php; PHP guarda el resumen de hasta 1000 caracteres en POST api/informe.php con un token fuera de Git.

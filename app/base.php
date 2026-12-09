@@ -16,7 +16,7 @@ function field($name,$default=''):string {return trim((string)($_POST[$name]??$d
 function headpage($title):void {
     $page = basename($_SERVER['SCRIPT_NAME']);
     $section = $page === 'detalle.php' ? 'directorio.php' : $page;
-    $links = ['index.php'=>'Expediente','directorio.php'=>'Directorio','registro.php'=>'Registrar evidencia','extraer.php'=>'Extraer afirmaciones'];
+    $links = ['index.php'=>'Expediente','directorio.php'=>'Directorio','registro.php'=>'Registrar evidencia','extraer.php'=>'Extraer afirmaciones','mapa.php'=>'Mapa','importar.php'=>'Importar plan','reporte.php'=>'Reporte R01','informes.php'=>'Informes'];
     echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'.h($title).' · PREVERIX</title><link rel="stylesheet" href="style.css?v=3"></head><body><header><img class="marca" src="logo-preverix.png" alt="PREVERIX"><nav aria-label="Principal">';
     foreach ($links as $url=>$label) {
         echo '<a href="'.$url.'"'.($section===$url?' aria-current="location"':'').'>'.$label.'</a>';

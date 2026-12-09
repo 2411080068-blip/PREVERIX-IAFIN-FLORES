@@ -42,3 +42,11 @@ La semilla contiene 26 afirmaciones distintas (27 filas con versiones), diez car
 5. En este equipo, si se reinicia Windows, iniciar Apache desde XAMPP. La instancia aislada del Día 4 se inicia desde PowerShell con `Start-Process C:\xampp\mysql\bin\mysqld.exe -ArgumentList "--defaults-file=$env:LOCALAPPDATA\Preverix-D4\motor\my.ini","--bind-address=127.0.0.1","--port=3315" -WindowStyle Hidden`. La base original del puerto 3306 se conserva por separado.
 
 [Registro del Día 4](docs/bitacora-dia4.md) · [Pruebas del motor](docs/pruebas-dia4.md)
+
+## Día 5 · Ruta B
+
+Importa database/dia5.sql después de schema.sql, seed.sql y dia4.sql. Mantén los permisos SELECT de la cuenta MCP y los permisos de la cuenta web en la base seleccionada.
+
+En VS Code abre la carpeta del repositorio y activa el servidor preverix en .vscode/mcp.json. Adjunta prompts/estratega_v1.md como contexto del chat y habilita sus cuatro herramientas. Copia el JSON a Importar plan, pulsa Revisar propuesta y luego Aceptar plan. Abre Reporte R01 para imprimirlo como PDF.
+
+Importa n8n/flujo_auditoria.json en n8n local. Configura GEMINI_API_KEY, GEMINI_MODEL y N8N_REPORT_TOKEN en el entorno del proceso de n8n. N8N_REPORT_TOKEN debe coincidir con el valor de .env. Habilita referencias a variables de entorno en expresiones en la instalación local de demostración y reinicia n8n. Ejecuta el flujo y comprueba el resultado en Informes de la aplicación.
