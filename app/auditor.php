@@ -14,6 +14,10 @@ function auditar(int $expediente = 1): array {
             AND a.historico=0 AND a.vigencia<>'Histórico'
         WHERE m.expediente_id=? GROUP BY m.id,m.familia,m.nivel,m.aplica,m.prioridad,m.consulta_es,m.consulta_en
         ORDER BY m.id", [$expediente]);
+    return clasificarMatriz($celdas);
+}
+
+function clasificarMatriz(array $celdas): array {
     $vacios = [];
     foreach ($celdas as &$celda) {
         $estado = match (true) {

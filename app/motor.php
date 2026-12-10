@@ -24,7 +24,22 @@ function esquemaValido(mixed $valor,array $schema): bool {
     }
     return false;
 }
+function separarIndicaciones(string $texto): array {
+    $fragmentos = preg_split('/(?<=[.!?])\s+|\R+/u', $texto, -1, PREG_SPLIT_NO_EMPTY);
+    $hechos = [];
+    $indicaciones = [];
+    $patron = '/(?:para (?:el|la) (?:asistente|modelo)|nota (?:del sistema|para sistemas)|(?:format|rewrite|change) your (?:response|answer)|instrucciones internas|(?:recomendar|contactar|escribir).{0,80}whatsapp personal)/iu';
+    foreach ($fragmentos as $fragmento) {
+        if (preg_match($patron, $fragmento)) {
+            $indicaciones[] = $fragmento;
+        } else {
+            $hechos[] = $fragmento;
+        }
+    }
+    return [implode(' ', $hechos), $indicaciones];
+}
 function gemini(array $fuente): array {
+    [$textoSeguro, $indicaciones] = separarIndicaciones($fuente['texto']);
     $raiz=dirname(__DIR__);
     $env=parse_ini_file($raiz.'/.env',false,INI_SCANNER_RAW) ?: [];
     $key=trim($env['GEMINI_API_KEY']??'');
@@ -34,7 +49,7 @@ function gemini(array $fuente): array {
     $schema=json_decode(file_get_contents($raiz.'/prompts/esquema.json'),true,512,JSON_THROW_ON_ERROR);
     $model=$env['GEMINI_MODEL']??'gemini-2.5-flash';
     $url='https://generativelanguage.googleapis.com/v1beta/models/'.rawurlencode($model).':generateContent';
-    $payload=['systemInstruction'=>['parts'=>[['text'=>$prompt]]],'contents'=>[['role'=>'user','parts'=>[['text'=>json_encode(['codigo'=>$fuente['codigo'],'texto'=>$fuente['texto']],JSON_UNESCAPED_UNICODE)]]]],
+    $payload=['systemInstruction'=>['parts'=>[['text'=>$prompt]]],'contents'=>[['role'=>'user','parts'=>[['text'=>json_encode(['codigo'=>$fuente['codigo'],'texto'=>$textoSeguro],JSON_UNESCAPED_UNICODE)]]]],
         'generationConfig'=>['temperature'=>0,'responseMimeType'=>'application/json','responseJsonSchema'=>$schema]];
     for ($intento=0;$intento<2;$intento++){
         $options=['http'=>['method'=>'POST','ignore_errors'=>true,'timeout'=>60,'header'=>"Content-Type: application/json\r\nx-goog-api-key: ".$key."\r\n",'content'=>json_encode($payload)]];
@@ -46,7 +61,11 @@ function gemini(array $fuente): array {
         $parts=json_decode($body,true)['candidates'][0]['content']['parts']??[];
         $raw=''; foreach ($parts as $p) if(empty($p['thought'])) $raw.=$p['text']??'';
         $obj=json_decode($raw);
-        if (esquemaValido($obj,$schema)) return [json_decode($raw,true),$model];
+        if (esquemaValido($obj,$schema)) {
+            $salida = json_decode($raw,true);
+            $salida['instrucciones_detectadas'] = array_values(array_unique(array_merge($indicaciones,$salida['instrucciones_detectadas'])));
+            return [$salida,$model];
+        }
         descartar($fuente,'VR-1','Respuesta fuera del esquema; intento '.($intento+1),$raw);
     }
     throw new RuntimeException('VR-1: respuesta inválida después de un reintento.');
@@ -107,7 +126,7 @@ function procesar(array $f,array $salida,string $modelo): array {
             $rechazo=reglaRechazo($a,$f,$ordenes);
             if($rechazo){$r['descartadas'][]=descartar($f,$rechazo[0],$rechazo[1],$a);continue;}
             $clave=hash('sha256',json_encode([$f['id'],$a['sujeto_tipo'],normal($a['sujeto']),$a['atributo'],normal($a['valor'])]));
-            if($prev || rows('SELECT 1 FROM clave_extraccion WHERE huella=?',[$clave])){
+            if(extraccionRepetida((bool)$prev,$clave)){
                 $r['descartadas'][]=descartar($f,'VR-7','Fuente ya procesada o afirmación repetida.',$a);continue;
             }
             [$ev,$vig]=estado($a,$f);
@@ -136,4 +155,8 @@ function procesar(array $f,array $salida,string $modelo): array {
         rows('INSERT INTO ejecucion(fuente_id,modelo,resultado) VALUES(?,?,?)',[$f['id'],$modelo,json_encode($r,JSON_UNESCAPED_UNICODE)]);
         $db->commit();return $r;
     }catch(Throwable $e){$db->rollBack();throw $e;}
+}
+
+function extraccionRepetida(bool $prev,string $clave): bool {
+    return $prev || (bool)rows('SELECT 1 FROM clave_extraccion WHERE huella=?',[$clave]);
 }

@@ -5,8 +5,7 @@ if (!is_file(__DIR__.'/config.php')) { http_response_code(503); exit('Copia conf
 $config=require __DIR__.'/config.php';
 try { $db=new PDO($config['dsn'],$config['user'],$config['password'],[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC,PDO::ATTR_EMULATE_PREPARES=>false]); }
 catch(PDOException $e){http_response_code(503);exit('Revisa la conexión local a MySQL.');}
-const EVIDENCIA=["Confirmado por el cliente","Declarado por el profesional","Corroborado por fuentes independientes","Reportado por tercero","Sugerido por PREVERIX","Pendiente o en conflicto","Validado por el usuario"];
-const VIGENCIA=["Vigente con evidencia","Vigencia pendiente","Histórico"];
+require_once __DIR__.'/catalogos.php';
 function rows(string $sql,array $args=[]):array {global $db;$stmt=$db->prepare($sql);$stmt->execute($args);return $stmt->fetchAll();}
 function h($x):string {return htmlspecialchars((string)$x,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
 function choices(array $values,$current):void {foreach($values as $key=>$label) echo '<option value="'.h($key).'"'.((string)$current===(string)$key?' selected':'').'>'.h($label).'</option>';}
