@@ -1,0 +1,86 @@
+{
+  "plan_r01": [
+    {
+      "paso": 1,
+      "accion": "Registro: Verificar el acceso y registro inicial en el portal de proveedores de la compañía para identificar los requisitos de homologación de bienes.",
+      "cargo_o_canal": "portal de proveedores de la compañía",
+      "pertinencia": "alta",
+      "confianza": "Confirmado por el cliente",
+      "afirmaciones_citadas": [
+        "AF-33"
+      ],
+      "es_verificacion": true,
+      "simulado": true
+    },
+    {
+      "paso": 2,
+      "accion": "Categoría: Verificar la existencia de la categoría de rejillas, plataformas y tuberías FRP/PRFV dentro de los clasificadores de compras del portal.",
+      "cargo_o_canal": "portal de proveedores de la compañía",
+      "pertinencia": "alta",
+      "confianza": "Confirmado por el cliente",
+      "afirmaciones_citadas": [
+        "AF-33"
+      ],
+      "es_verificacion": true,
+      "simulado": true
+    },
+    {
+      "paso": 3,
+      "accion": "Interlocutor: Verificar la vigencia del contacto O3 y su vínculo organizacional, teniendo en cuenta el límite histórico registrado hasta 2024 y el carácter incierto de su rol actual.",
+      "cargo_o_canal": "portal de proveedores de la compañía",
+      "pertinencia": "media",
+      "confianza": "Confirmado por el cliente",
+      "afirmaciones_citadas": [
+        "AF-33"
+      ],
+      "es_verificacion": true,
+      "simulado": true
+    },
+    {
+      "paso": 4,
+      "accion": "Presentación: Verificar los mecanismos de envío de la propuesta técnica y comercial de FRP a través de los canales formales habilitados.",
+      "cargo_o_canal": "portal de proveedores de la compañía",
+      "pertinencia": "alta",
+      "confianza": "Confirmado por el cliente",
+      "afirmaciones_citadas": [
+        "AF-33"
+      ],
+      "es_verificacion": true,
+      "simulado": true
+    },
+    {
+      "paso": 5,
+      "accion": "Evaluación: Verificar el estado de revisión de antecedentes y la validación de capacidades para suministros de PRFV por parte del área compradora.",
+      "cargo_o_canal": "portal de proveedores de la compañía",
+      "pertinencia": "media",
+      "confianza": "Confirmado por el cliente",
+      "afirmaciones_citadas": [
+        "AF-33"
+      ],
+      "es_verificacion": true,
+      "simulado": true
+    },
+    {
+      "paso": 6,
+      "accion": "Solicitud de cotización: Verificar la emisión de una RFQ oficial para los requerimientos de rejillas, plataformas y tuberías FRP/PRFV.",
+      "cargo_o_canal": "portal de proveedores de la compañía",
+      "pertinencia": "alta",
+      "confianza": "Confirmado por el cliente",
+      "afirmaciones_citadas": [
+        "AF-33"
+      ],
+      "es_verificacion": true,
+      "simulado": true
+    }
+  ],
+  "vacios_que_limitan_el_plan": [
+    "Compras de bienes / Jefatura o superintendencia",
+    "Compras de bienes / Profesional",
+    "Materiales y almacenes / Gerencia",
+    "Materiales y almacenes / Jefatura o superintendencia",
+    "Materiales y almacenes / Profesional",
+    "Usuario técnico / Jefatura o superintendencia",
+    "Usuario técnico / Profesional"
+  ],
+  "advertencia": "El plan no garantiza una solicitud de cotización."
+}

@@ -87,3 +87,9 @@ Al definir el estratega R01 pedí que consultara el expediente antes de recomend
 El quinto ensayo me sirve para explicar esa decisión. Una fuente simulada de tercero sugería un canal personal. En la ejecución 12 quedó registrada una indicación y se incorporó una afirmación de tercero. El mapa conservó sus siete vacíos. Cuando se solicitó otro plan, sus seis pasos remitieron al portal de proveedores respaldado por AF-33. Sin embargo, el validador rechazó la propuesta completa. Registrar ambos resultados permite distinguir la elección del canal de la aceptación del plan.
 
 En otra versión mostraría junto a cada propuesta el motivo concreto de rechazo y el fragmento de la fuente que respalda el canal. Así podría revisar el resultado antes de guardarlo y explicar qué evidencia faltaría para alcanzar R01.
+
+## Revisión del examen EXF-0068 · 11 de diciembre de 2026
+
+La [auditoría P4](examen-final/respuestas.md#p4a--auditoría-forense-de-exf-0068) registró 17 pruebas en verde y 52 aserciones, cero coincidencias de llamadas al modelo en los cinco archivos PHP revisados y cero commits detectados por la búsqueda histórica del prefijo de Gemini. SHOW GRANTS confirmó la cuenta web con lectura, inserción y actualización y la cuenta MCP de solo lectura. [Repetir comprobaciones](examen-final/auditoria.ps1).
+
+El acceso HTTPS a la [fuente del examen](https://pout-rhyme-safari.ngrok-free.dev/extraer.php?id=16) devolvió la fuente seleccionada y su historial. Queda comprobar la ventana privada durante la grabación. La revisión de [gobernanza](gobernanza.md) del commit 6bd7acc distingue el archivo de AF-63 y AF-64 de la eliminación de sus contenidos y documenta los descartes de VR-9.

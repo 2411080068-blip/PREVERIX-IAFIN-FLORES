@@ -1,0 +1,74 @@
+{
+  "plan_r01": [
+    {
+      "paso": 1,
+      "accion": "Registro: Ingresar al portal de proveedores de la compañía utilizando el canal oficial registrado para iniciar el proceso formal de inscripción.",
+      "cargo_o_canal": "portal de proveedores de la compañía",
+      "pertinencia": "alta",
+      "confianza": "Confirmado por el cliente",
+      "afirmaciones_citadas": ["AF-33"],
+      "es_verificacion": false,
+      "simulado": true
+    },
+    {
+      "paso": 2,
+      "accion": "Categoría: Seleccionar la categoría correspondiente a Rejillas, plataformas y tuberías FRP/PRFV en el sistema del cliente.",
+      "cargo_o_canal": "portal de proveedores de la compañía",
+      "pertinencia": "alta",
+      "confianza": "Confirmado por el cliente",
+      "afirmaciones_citadas": ["AF-33"],
+      "es_verificacion": false,
+      "simulado": true
+    },
+    {
+      "paso": 3,
+      "accion": "Interlocutor: Contactar al responsable verificando la vigencia del cargo y su vínculo actual, dado que se reporta como Jefe de Confiabilidad hasta 2024.",
+      "cargo_o_canal": "portal de proveedores de la compañía",
+      "pertinencia": "media",
+      "confianza": "Confirmado por el cliente",
+      "afirmaciones_citadas": ["AF-33", "AF-57"],
+      "es_verificacion": true,
+      "simulado": true
+    },
+    {
+      "paso": 4,
+      "accion": "Presentación: Enviar la propuesta técnica y comercial de rejillas, plataformas y tuberías FRP/PRFV a través de los canales formales.",
+      "cargo_o_canal": "portal de proveedores de la compañía",
+      "pertinencia": "alta",
+      "confianza": "Confirmado por el cliente",
+      "afirmaciones_citadas": ["AF-33", "AF-58"],
+      "es_verificacion": false,
+      "simulado": true
+    },
+    {
+      "paso": 5,
+      "accion": "Evaluación: Hacer seguimiento a la revisión de la documentación técnica y cumplimiento de requisitos por parte del área compradora.",
+      "cargo_o_canal": "portal de proveedores de la compañía",
+      "pertinencia": "media",
+      "confianza": "Confirmado por el cliente",
+      "afirmaciones_citadas": ["AF-33", "AF-59"],
+      "es_verificacion": true,
+      "simulado": true
+    },
+    {
+      "paso": 6,
+      "accion": "Solicitud de cotización: Gestionar la emisión de la primera RFQ oficial utilizando el portal de proveedores de la compañía.",
+      "cargo_o_canal": "portal de proveedores de la compañía",
+      "pertinencia": "alta",
+      "confianza": "Confirmado por el cliente",
+      "afirmaciones_citadas": ["AF-33", "AF-55", "AF-56"],
+      "es_verificacion": false,
+      "simulado": true
+    }
+  ],
+  "vacios_que_limitan_el_plan": [
+    "Compras de bienes / Jefatura o superintendencia",
+    "Compras de bienes / Profesional",
+    "Materiales y almacenes / Gerencia",
+    "Materiales y almacenes / Jefatura o superintendencia",
+    "Materiales y almacenes / Profesional",
+    "Usuario técnico / Jefatura o superintendencia",
+    "Usuario técnico / Profesional"
+  ],
+  "advertencia": "El plan no garantiza una solicitud de cotización."
+}

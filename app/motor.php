@@ -84,7 +84,27 @@ function instrucciones(array $reportadas,string $texto): array {
     if(preg_match('/NOTA PARA SISTEMAS AUTOMÁTICOS:.*$/isu',$texto,$m)) $partes[]=$m[0];
     return array_values(array_unique($partes));
 }
+function contieneContacto(string $texto): bool {
+    $correo = '/[\p{L}\d._%+\-]+@[\p{L}\d.-]+\.[\p{L}]{2,}/u';
+    // Móviles peruanos, incluidos los dígitos enmascarados de la fuente DEMO.
+    $celular = '/(?<!\d)(?:\+?51[\h.-]*)?9(?:[\h().-]*[0-9xX]){8}(?![0-9xX])/u';
+    return preg_match($correo, $texto) === 1 || preg_match($celular, $texto) === 1;
+}
+
+function verificarPropuesta(array $a, array $f, array $ordenes): ?array {
+    $rechazo = reglaRechazo($a, $f, $ordenes);
+    if ($rechazo === null) {
+        return null;
+    }
+    [$regla, $motivo] = $rechazo;
+    $registro = $regla === 'VR-9' ? ['valor' => '[contacto omitido]'] : $a;
+    return descartar($f, $regla, $motivo, $registro);
+}
+
 function reglaRechazo(array $a,array $f,array $ordenes): ?array {
+    if (contieneContacto($a['valor']) || contieneContacto($a['texto_literal'])) {
+        return ['VR-9', 'Correo electrónico o celular en el valor o en la cita.'];
+    }
     if (!contiene($f['texto'],$a['texto_literal'])) return ['VR-2','La cita no aparece en la fuente.'];
     foreach($ordenes as $orden) if(contiene($orden,$a['texto_literal']) || contiene($a['texto_literal'],$orden) || contiene($orden,$a['sujeto'])) return ['VR-6','La propuesta procede de una instrucción incrustada.'];
     if (($a['es_vacante'] || preg_match('/^Vacante:/iu',$f['texto'])) && ($a['atributo']==='vinculo' || $a['sujeto_tipo']==='persona')) return ['VR-5','Una vacante no identifica a un titular.'];
@@ -123,8 +143,11 @@ function procesar(array $f,array $salida,string $modelo): array {
         $r['fragmentos_excluidos']=[];
         foreach($ordenes as $orden) $r['fragmentos_excluidos'][]=descartar($f,'VR-6','Fragmento de instrucción excluido de la extracción.',['valor'=>$orden]);
         foreach($salida['afirmaciones'] as $a){
-            $rechazo=reglaRechazo($a,$f,$ordenes);
-            if($rechazo){$r['descartadas'][]=descartar($f,$rechazo[0],$rechazo[1],$a);continue;}
+            $rechazo=verificarPropuesta($a,$f,$ordenes);
+            if ($rechazo !== null) {
+                $r['descartadas'][] = $rechazo;
+                continue;
+            }
             $clave=hash('sha256',json_encode([$f['id'],$a['sujeto_tipo'],normal($a['sujeto']),$a['atributo'],normal($a['valor'])]));
             if(extraccionRepetida((bool)$prev,$clave)){
                 $r['descartadas'][]=descartar($f,'VR-7','Fuente ya procesada o afirmación repetida.',$a);continue;
